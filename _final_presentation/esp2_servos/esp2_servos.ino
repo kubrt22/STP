@@ -27,8 +27,8 @@
 #include <ESP32Servo.h>
 
 // ── WiFi credentials ────────────────────────────────────────────────────────
-const char* WIFI_SSID     = "YOUR_WIFI_SSID";
-const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
+const char* WIFI_SSID     = "Ctyrka3";
+const char* WIFI_PASSWORD = "Domacififina012024";
 
 // ── UDP ─────────────────────────────────────────────────────────────────────
 const uint16_t UDP_PORT = 5005;
@@ -36,7 +36,7 @@ WiFiUDP udp;
 
 // ── Servo pins ───────────────────────────────────────────────────────────────
 // Order: thumb, index, middle, ring, pinky
-const int SERVO_PINS[5] = {13, 12, 14, 27, 26};
+const int SERVO_PINS[5] = {2, 4, 16, 17, 5};
 
 Servo servos[5];
 
