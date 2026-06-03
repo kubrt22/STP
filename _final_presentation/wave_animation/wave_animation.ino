@@ -14,6 +14,9 @@ const int SERVO_PINS[] = { 2, 4, 16, 17, 5 };
 const int NUM_SERVOS   = 5;
 const bool INVERTED[]  = { false, false, false, true, true };
 
+const int MAX_ANGLE = 170;
+const int MIN_ANGLE = 0;
+
 Servo servos[NUM_SERVOS];
 
 void setup() {
@@ -25,40 +28,96 @@ void setup() {
   for (int i = 0; i < NUM_SERVOS; i++) {
     servos[i].setPeriodHertz(50);
     servos[i].attach(SERVO_PINS[i]);
-    
   }
 
-  servos[0].write(0);
-  servos[1].write(0);
-  servos[2].write(0);
-  servos[3].write(180);
-  servos[4].write(180);
+  servos[0].write(MAX_ANGLE);
+  servos[1].write(MIN_ANGLE);
+  servos[2].write(MIN_ANGLE);
+  servos[3].write(MAX_ANGLE);
+  servos[4].write(MAX_ANGLE);
 }
 
 void loop() {
 
-  servos[0].write(180);
-  delay(200);
-  servos[1].write(180);
-  delay(200);
-  servos[2].write(180);
-  delay(200);
-  servos[3].write(0);
-  delay(200);
-  servos[4].write(0);
+  rest();
+  delay(1000);
+  index();
+  delay(1000);
+  thumbsup();
+  delay(1000);
+  fist();
+  delay(1000);
+  ganggang();
+  delay(1000);
+  peace();
+  delay(1000);
+  ok();
+  delay(1000);
+  rock();
+  delay(1000);
 
-  delay(500);
+}
 
-  servos[0].write(0);
-  delay(200);
-  servos[1].write(0);
-  delay(200);
-  servos[2].write(0);
-  delay(200);
-  servos[3].write(180);
-  delay(200);
-  servos[4].write(180);
+void fist() {
+  servos[0].write(MIN_ANGLE);
+  servos[1].write(MAX_ANGLE);
+  servos[2].write(MAX_ANGLE);
+  servos[3].write(MIN_ANGLE);
+  servos[4].write(MIN_ANGLE);
+}
 
-  delay(500);
+void ganggang() {
+  servos[0].write(MAX_ANGLE);
+  servos[1].write(MAX_ANGLE);
+  servos[2].write(MAX_ANGLE);
+  servos[3].write(MIN_ANGLE);
+  servos[4].write(MAX_ANGLE);
+}
 
+void peace() {
+  servos[0].write(MIN_ANGLE);
+  servos[1].write(MIN_ANGLE);
+  servos[2].write(MIN_ANGLE);
+  servos[3].write(MIN_ANGLE);
+  servos[4].write(MIN_ANGLE);
+}
+
+void ok() {
+  servos[0].write(MIN_ANGLE);
+  servos[1].write(MAX_ANGLE);
+  servos[2].write(MIN_ANGLE);
+  servos[3].write(MAX_ANGLE);
+  servos[4].write(MAX_ANGLE);
+}
+
+void rock() {
+  servos[0].write(MIN_ANGLE);
+  servos[1].write(MIN_ANGLE);
+  servos[2].write(MAX_ANGLE);
+  servos[3].write(MIN_ANGLE);
+  servos[4].write(MAX_ANGLE);
+}
+
+void rest() {
+  servos[0].write(MAX_ANGLE);
+  servos[1].write(MIN_ANGLE);
+  servos[2].write(MIN_ANGLE);
+  servos[3].write(MAX_ANGLE);
+  servos[4].write(MAX_ANGLE);
+}
+
+void index() {
+  servos[0].write(MIN_ANGLE);
+  servos[1].write(MIN_ANGLE);
+  servos[2].write(MAX_ANGLE);
+  servos[3].write(MIN_ANGLE);
+  servos[4].write(MIN_ANGLE);
+}
+
+void thumbsup() {
+  servos[0].write(MAX_ANGLE);
+  servos[1].write(MAX_ANGLE);
+  servos[2].write(MAX_ANGLE);
+  servos[3].write(MIN_ANGLE);
+  servos[4].write(MIN_ANGLE);
 }
